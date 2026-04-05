@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Testimonial Cards</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f0f2f5;
+      min-height: 100vh;
+      padding: 48px 24px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 1.5rem;
+      color: #333;
+      margin-bottom: 40px;
+    }
+
+    .cards-wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* ══════════════════════════════════
+       ROW 1 — dua kartu berdampingan
+    ══════════════════════════════════ */
+    .row-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    /* Kartu 1 — dark dengan quote */
+    .card-dark {
+      background: #2d3f50;
+      border-radius: 20px;
+      padding: 28px 28px 24px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 260px;
+    }
+
+    .card-dark .quote-text {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: #e8eef3;
+      margin-bottom: 12px;
+    }
+
+    .card-dark .highlight {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #fff;
+      margin-bottom: 24px;
+    }
+
+    /* Kartu 2 — light bordered */
+    .card-light {
+      background: #fff;
+      border: 1.5px solid #dde3ea;
+      border-radius: 20px;
+      padding: 28px 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 260px;
+    }
+
+    .card-light .quote-text {
+      font-size: .9375rem;
+      line-height: 1.7;
+      color: #444;
+      margin-bottom: 24px;
+    }
+
+    /* Avatar row (shared) */
+    .avatar-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar-row img,
+    .avatar-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #c8d5de;
+      border: 2px solid #fff;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: .85rem;
+      color: #fff;
+    }
+
+    .avatar-info .name {
+      font-weight: 700;
+      font-size: .9375rem;
+      color: inherit;
+    }
+
+    .avatar-info .role {
+      font-size: .8125rem;
+      opacity: .7;
+      margin-top: 2px;
+    }
+
+    .card-dark .avatar-info .name { color: #fff; }
+    .card-dark .avatar-info .role { color: #afc2d0; opacity: 1; }
+    .card-light .avatar-info .name { color: #222; }
+    .card-light .avatar-info .role { color: #888; }
+
+    /* ══════════════════════════════════
+       KARTU 3 — foto besar + dark side
+    ══════════════════════════════════ */
+    .card-photo {
+      background: #1e2d3b;
+      border-radius: 20px;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      overflow: hidden;
+      min-height: 260px;
+    }
+
+    .card-photo .photo-side img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-photo .content-side {
+      padding: 32px 32px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .stars {
+      display: flex;
+      gap: 3px;
+      font-size: 1.3rem;
+    }
+
+    .card-photo .big-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .card-photo .big-role {
+      font-size: .875rem;
+      color: #8fa8be;
+      margin-top: -8px;
+    }
+
+    .card-photo .quote-italic {
+      font-style: italic;
+      font-size: .9375rem;
+      line-height: 1.7;
+      color: #c8d8e8;
+      margin-top: 4px;
+    }
+
+    /* ══════════════════════════════════
+       KARTU 4 — carousel / slider
+    ══════════════════════════════════ */
+    .card-carousel {
+      background: #fff;
+      border: 1.5px solid #dde3ea;
+      border-radius: 20px;
+      padding: 36px 40px;
+      text-align: center;
+    }
+
+    .card-carousel .carousel-quote {
+      font-size: .9375rem;
+      line-height: 1.8;
+      color: #444;
+      max-width: 580px;
+      margin: 0 auto 28px;
+    }
+
+    .carousel-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .carousel-nav .arrow {
+      font-size: 1.2rem;
+      color: #888;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 50%;
+      transition: background .2s;
+      user-select: none;
+    }
+    .carousel-nav .arrow:hover { background: #f0f0f0; }
+
+    .carousel-avatars {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .carousel-avatars .av {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #dde3ea;
+      background: #c8d5de;
+      cursor: pointer;
+      transition: transform .2s, border-color .2s;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: .75rem; color: #fff;
+    }
+
+    .carousel-avatars .av.active {
+      width: 54px; height: 54px;
+      border-color: #2d3f50;
+      transform: scale(1.05);
+    }
+
+    .carousel-name {
+      margin-top: 12px;
+      font-weight: 700;
+      font-size: .9375rem;
+      color: #222;
+    }
+
+    /* ══════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════ */
+    @media (max-width: 640px) {
+      .row-two { grid-template-columns: 1fr; }
+      .card-photo {
+        grid-template-columns: 1fr;
+        grid-template-rows: 220px auto;
+      }
+      .card-photo .photo-side img { width: 100%; height: 220px; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Testimonial Cards</h1>
+
+  <div class="cards-wrapper">
+
+    <!-- ── ROW 1: dua kartu berdampingan ── -->
+    <div class="row-two">
+
+      <!-- Kartu 1: Dark -->
+      <div class="card-dark">
+        <p class="quote-text">
+          I have been solving all the project ideas on roadmap.sh and I am
+          surprised how far I have come from where I started.
+        </p>
+        <p class="highlight">Highly recommended!</p>
+        <div class="avatar-row">
+          <div class="avatar-circle">AJ</div>
+          <div class="avatar-info">
+            <div class="name">Artem Jones</div>
+            <div class="role">Junior Frontend Developer</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kartu 2: Light -->
+      <div class="card-light">
+        <p class="quote-text">
+          Since starting my career in 2021, I have only followed one resource,
+          roadmap.sh, it truly helped me go from 0 to having a job and changing
+          the financial trajectory of my family.
+        </p>
+        <div class="avatar-row">
+          <div class="avatar-circle" style="background:#8fa8be;">AJ</div>
+          <div class="avatar-info">
+            <div class="name">Artem Jones</div>
+            <div class="role">Junior Frontend Developer</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── KARTU 3: Foto besar + dark side ── -->
+    <div class="card-photo">
+      <div class="photo-side">
+        <!-- Ganti src dengan foto asli -->
+        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Jackie Mackle" />
+      </div>
+      <div class="content-side">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <div class="big-name">Jackie Mackle</div>
+        <div class="big-role">Engineering Manager</div>
+        <p class="quote-italic">
+          I find myself recommending roadmap.sh to all the internees or junior
+          developers. It's a great way to skill up and grow in your career.
+        </p>
+      </div>
+    </div>
+
+    <!-- ── KARTU 4: Carousel / Slider ── -->
+    <div class="card-carousel">
+      <p class="carousel-quote" id="carouselQuote">
+        roadmap.sh is an incredible resource. I was fortunate to discover it
+        during my university days in 2018. Back then, it was just a single
+        repository with three images. It's amazing to see how much impact it
+        has had on millions of lives since then.
+      </p>
+      <div class="carousel-nav">
+        <span class="arrow" onclick="changeSlide(-1)">&#8249;</span>
+        <div class="carousel-avatars" id="carouselAvatars">
+          <div class="av" onclick="goSlide(0)" style="background:#8fa8be;">RJ</div>
+          <div class="av active" onclick="goSlide(1)">AJ</div>
+          <div class="av" onclick="goSlide(2)" style="background:#a0b8c8;">MK</div>
+        </div>
+        <span class="arrow" onclick="changeSlide(1)">&#8250;</span>
+      </div>
+      <div class="carousel-name" id="carouselName">Artem Jones</div>
+    </div>
+
+  </div>
+
+  <script>
+    const slides = [
+      {
+        name: "Ryan Johnson",
+        quote: "roadmap.sh changed how I approach learning. The structured paths gave me clarity on what to learn next as a self-taught developer."
+      },
+      {
+        name: "Artem Jones",
+        quote: "roadmap.sh is an incredible resource. I was fortunate to discover it during my university days in 2018. Back then, it was just a single repository with three images. It's amazing to see how much impact it has had on millions of lives since then."
+      },
+      {
+        name: "Maria Kim",
+        quote: "I used roadmap.sh to transition from backend to frontend development. The visual roadmaps made the overwhelming process feel manageable."
+      }
+    ];
+
+    let current = 1;
+
+    function updateCarousel() {
+      document.getElementById('carouselQuote').textContent = slides[current].quote;
+      document.getElementById('carouselName').textContent = slides[current].name;
+      const avatars = document.querySelectorAll('.carousel-avatars .av');
+      avatars.forEach((av, i) => av.classList.toggle('active', i === current));
+    }
+
+    function changeSlide(dir) {
+      current = (current + dir + slides.length) % slides.length;
+      updateCarousel();
+    }
+
+    function goSlide(index) {
+      current = index;
+      updateCarousel();
+    }
+  </script>
+
+</body>
+</html>
